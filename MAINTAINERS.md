@@ -8,6 +8,8 @@ How the repo is laid out, how to release, and how to test a change. The user-fac
 workspace/              becomes the JobSearch folder
   CLAUDE.md             first-message checks, how to talk, hard limits
   .claude/settings.json pre-approved commands, denied paths
+  .claude/agents/       helper agents for long reading, on Sonnet. Keep the job-
+                        prefix: the updater only copies job-*.md
   .claude/skills/job-search/
     SKILL.md            routing and rules
     references/         one guide per job (onboarding, scoring, tailoring, …)

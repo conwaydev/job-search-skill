@@ -174,7 +174,8 @@ function parseCards(payload: any, query: string): AuthCard[] {
       listedAt: listed ? new Date(listed).toISOString() : '',
       url: `https://www.linkedin.com/jobs/view/${jobId}/`,
       easyApply: footers.some((f) => f?.type === 'EASY_APPLY_TEXT'),
-      salaryText: tertiary,
+      // Without a band this line is the benefits blurb ("401(k) benefit").
+      salaryText: /\$/.test(tertiary) ? tertiary : '',
       salaryMin: min,
       salaryMax: max,
       insight: text(rec.relevanceInsight?.text ?? rec.relevanceInsight),
@@ -196,6 +197,10 @@ export async function scanAuthenticated(
   try {
     const page = context.pages()[0] ?? (await context.newPage());
     await page.goto('https://www.linkedin.com/jobs/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // /jobs/ redirects after domcontentloaded, which destroys the execution
+    // context under the first evaluate. Let it settle.
+    await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(3000);
     if (/\/(login|authwall|checkpoint)/.test(page.url())) {
       throw new Error(`session rejected, landed on ${page.url()}. Run: scripts/login.ts linkedin`);
     }
@@ -211,7 +216,7 @@ export async function scanAuthenticated(
       for (const keywords of queries) {
         for (let p = 0; p < pages; p++) {
           const url = buildUrl(keywords, pass.location, days, p * 25, pass.sort, pass.workplaceType);
-          const payload = await page.evaluate(async (u: string) => {
+          const run = (target: string) => page.evaluate(async (u: string) => {
             // JSESSIONID is readable from JS on purpose: it IS the CSRF token,
             // quotes and all, and voyager 403s without the header.
             const csrf = (document.cookie.match(/JSESSIONID="?([^";]+)"?/) ?? [])[1] ?? '';
@@ -221,7 +226,16 @@ export async function scanAuthenticated(
             });
             if (!res.ok) return { error: res.status };
             return res.json();
-          }, url);
+          }, target);
+          let payload;
+          try {
+            payload = await run(url);
+          } catch (e) {
+            if (!/Execution context was destroyed/.test(String(e))) throw e;
+            await page.waitForLoadState('load', { timeout: 30000 }).catch(() => {});
+            await page.waitForTimeout(2000);
+            payload = await run(url);
+          }
 
           if (!payload || payload.error) {
             fail(String(payload?.error ?? 'no-response'));

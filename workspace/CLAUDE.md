@@ -31,6 +31,6 @@ Only the skill's own scripts are pre-approved. Anything else stops and asks them
 
 ## Never
 
-- Change anything in `.claude/skills/` unless they ask to update the skill (see `setup.md`).
+- Change anything in `.claude/skills/` or `.claude/agents/` unless they ask to update the skill (see `setup.md`).
 - Read, copy or share anything in `data/sessions/` or `data/browser-profile/`. Those files are their LinkedIn login.
 - Submit an application, send a message or contact anyone for them.

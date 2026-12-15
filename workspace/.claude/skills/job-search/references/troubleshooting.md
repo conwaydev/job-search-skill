@@ -21,6 +21,8 @@ Fix what you can yourself. Then tell them in a sentence what happened and what y
 | `invalid_json` | The `--file` payload isn't valid JSON | Fix the file and rerun |
 | `login.ts --status` says LinkedIn is signed out | The session lapsed | Ask whether they want to sign in again (`scripts/login.ts linkedin`). Meanwhile, the scan runs signed out. |
 | A LinkedIn scan returns very few results | Session lapsed or rate-limited | Check `--status`. If it's signed in, wait an hour. Never run scans back to back. |
+| `Failed to create a ProcessSingleton`, or the browser profile is in use | Two LinkedIn runs at once | Wait for the first to finish, then run it again. Never close its browser. |
+| The `job-scout` or `job-people-reader` agent type isn't found | The session started before an update | Use `general-purpose` with `model: "sonnet"` and tell it to follow the agent's file in `.claude/agents/`, or start a new session |
 | `ExperimentalWarning: SQLite` | Harmless | Add `--no-warnings` |
 | `does not provide an export named` | A type was imported without `import type` | Use `import type` for interfaces in the scripts |
 

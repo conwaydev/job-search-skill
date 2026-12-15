@@ -4,12 +4,12 @@
 //
 //   node "<new JobSearch folder>/.claude/skills/job-search/setup/update.mjs"
 //
-// Replaced:  .claude/skills/job-search/, CLAUDE.md, .claude/settings.json
+// Replaced:  .claude/skills/job-search/, .claude/agents/job-*.md, CLAUDE.md, .claude/settings.json
 // Untouched: profile/, data/, applications/, readouts/, .runtime/, .claude/settings.local.json
 //
 // The old skill folder is kept as .runtime/job-search.previous until the next
 // update, so a bad update can be undone by moving it back.
-import { existsSync, readFileSync, renameSync, rmSync, cpSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, renameSync, rmSync, cpSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -46,6 +46,16 @@ if (existsSync(skillDir)) renameSync(skillDir, previous);
 cpSync(newSkill, skillDir, { recursive: true, filter: (src) => !src.split(path.sep).includes('node_modules') });
 for (const f of ['CLAUDE.md', path.join('.claude', 'settings.json')]) {
   if (existsSync(path.join(source, f))) cpSync(path.join(source, f), path.join(workspace, f));
+}
+
+// Only the skill's own helper agents (job-*.md); any the person added stay put.
+const newAgents = path.join(source, '.claude', 'agents');
+if (existsSync(newAgents)) {
+  const agentsDir = path.join(workspace, '.claude', 'agents');
+  mkdirSync(agentsDir, { recursive: true });
+  for (const f of readdirSync(newAgents)) {
+    if (/^job-.*\.md$/.test(f)) cpSync(path.join(newAgents, f), path.join(agentsDir, f));
+  }
 }
 
 console.log(`Updated the job search skill from ${from} to ${to}. Installing its dependencies...`);

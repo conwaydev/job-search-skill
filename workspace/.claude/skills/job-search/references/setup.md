@@ -67,7 +67,7 @@ When they say "update" or ask about a new version:
    scripts/update.ts install
    ```
    - It downloads the latest release from GitHub and runs that version's own update script.
-   - It replaces the skill, `CLAUDE.md` and `.claude/settings.json`, and reinstalls the skill's dependencies.
+   - It replaces the skill, its helper agents (`.claude/agents/job-*.md`), `CLAUDE.md` and `.claude/settings.json`, and reinstalls the skill's dependencies.
    - It never touches `profile/`, `data/`, `applications/`, `readouts/` or their Node.
    - The old version is kept in `.runtime/job-search.previous`.
 2. Tell them it's done, which version it is now, and to start a new session so the new version loads. If it says they're already on the newest version, say so in one line.

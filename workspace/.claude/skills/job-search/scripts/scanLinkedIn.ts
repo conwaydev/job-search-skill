@@ -23,6 +23,7 @@
  *   node --no-warnings scripts/scanLinkedIn.ts --guest            # skip the session
  *   node --no-warnings scripts/scanLinkedIn.ts --show-known       # also list what the catalog already has
  *   node --no-warnings scripts/scanLinkedIn.ts --fetch <jobId>   # full JD text
+ *   node --no-warnings scripts/scanLinkedIn.ts --queries "a|b"   # one-off searches instead of the profile's
  */
 import { setTimeout as sleep } from 'node:timers/promises';
 import { isInBandTitle } from './titleFilter.ts';
@@ -37,7 +38,13 @@ const BASE = 'https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/se
 // roles are found by searching the whole country and keeping cards whose
 // location says remote (or is just the country, which is how LinkedIn labels
 // many remote cards); on-site and hybrid roles by searching each city.
-const QUERIES = searchQueries();
+const queriesIdx = process.argv.indexOf('--queries');
+const oneOff = queriesIdx > -1 ? (process.argv[queriesIdx + 1] ?? '').split('|').map((q) => q.trim()).filter(Boolean) : [];
+if (queriesIdx > -1 && !oneOff.length) {
+  console.error('usage: scanLinkedIn.ts --queries "first phrase|second phrase"');
+  process.exit(1);
+}
+const QUERIES = oneOff.length ? oneOff : searchQueries();
 const profile = loadProfile();
 const LOCATIONS = [
   ...(profile.remote ? [profile.country ?? 'United States'] : []),
@@ -135,7 +142,7 @@ if (!process.argv.includes('--guest')) {
   if (status.ok) {
     const { scanAuthenticated, inScope } = await import('./linkedinAuth.ts');
     const days = Number(process.argv[process.argv.indexOf('--days') + 1]) || 14;
-    const { cards, requests, failures } = await scanAuthenticated(days);
+    const { cards, requests, failures } = await scanAuthenticated(days, 2, QUERIES);
     const inBand = cards.filter(inScope).sort((a, b) => b.listedAt.localeCompare(a.listedAt));
     const { fresh, known, collapsed } = partition(inBand);
     const failText = Object.entries(failures).map(([k, n]) => `${n}x${k}`).join(' ') || 'none';

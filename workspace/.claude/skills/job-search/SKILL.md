@@ -14,7 +14,7 @@ description: >-
   "mark it applied", "pipeline", "show my tracker", "help me prep for my
   interview", and for a plain "hi" when onboarding is not
   finished. Use it even when they never say "skill".
-allowed-tools: Bash(node *), Read, Write, Edit, WebFetch, WebSearch, AskUserQuestion
+allowed-tools: Bash(node *), Agent, Read, Write, Edit, WebFetch, WebSearch, AskUserQuestion
 ---
 
 # Job search
@@ -55,6 +55,25 @@ If plain `node` isn't on the PATH yet, use the Node installed inside the folder:
 
 **Never write your own code to run.** No `node -e`, no inline scripts, no `python`, `jq` or `sed`. Only the skill's scripts are pre-approved, so anything else stops them with a permission prompt. To change a file, such as fixing a field in `data/tmp/job.json`, use the Read and Edit tools. Edits inside this folder never prompt. If a job needs something no script does, do it with Read, Edit and Write, or tell them what's missing.
 
+## Hand the reading to helpers, keep the judgment
+
+Two helper agents ship with this folder, in `.claude/agents/`. They do the long reading in their own context, so this conversation stays clear for decisions and writing. Quality comes first: if handing something over would make the result worse, do it here.
+
+| Work | Agent | You still do |
+|---|---|---|
+| Reading more than about five postings, going through company boards, finding employers' own postings, company research | `job-scout` | Final scores, and reading the pages a letter relies on |
+| LinkedIn people searches and profile reads (signed in only) | `job-people-reader` | Reading the hiring manager's, current or previous job holder's and any interviewer's saved profile in full |
+
+- **Never hand over:** resumes, cover letters, interview prep, anything in their voice, final scores, status changes, or questions to the person.
+- **A helper's score is only a first sort.** Before you write a score, read the full posting (`scripts/query.ts job <id>`) for everything proposed above `pass`. For each `pass`, check the quoted line. If the reason is an opinion and not a hard fact (pay, place, an excluded title, closed), read that posting too.
+- **Small jobs stay here.** One link, one lookup or one company costs less to do than to hand over, and helpers count toward the person's Claude usage.
+- **One LinkedIn run at a time.** Never run `job-people-reader` beside a signed-in LinkedIn scan or a second reader. They share one browser profile.
+- **A helper knows nothing from this chat.** Put the job ids or links, and any correction that matters, in its instructions. If plain `node` isn't on the PATH, give it the Node path you're using.
+- **If a report looks thin,** open the source yourself.
+- The agents set their own model, so don't pass one. If an agent type is missing (the session started before an update), use `general-purpose` with `model: "sonnet"` and tell it to follow the agent's file. If you have no Agent tool, do the reading here.
+
+Tell them in one plain line when you do this: "I'm having a helper read these 12 postings."
+
 ## At the start of every session
 
 1. **Check the computer and setup.** The workspace `CLAUDE.md` runs `scripts/doctor.ts --quiet` and reads `profile/onboarding-state.json` on the first message. If onboarding isn't finished, follow [onboarding.md](references/onboarding.md) and offer to pick up where they left off. If Node itself fails, follow [setup.md](references/setup.md).
@@ -71,6 +90,7 @@ Onboarding does not have to be finished before you help. A baseline resume alone
 | `profile/search-profile.json` | Target titles, places, remote, salary floor, title keywords, dealbreakers | You, with their OK |
 | `profile/my-voice.md` | Samples of how they write, plus notes | You, from their samples and corrections |
 | `profile/learned-rules.md` | Dated rules from their corrections | You, every time they correct you |
+| `profile/interview-questions.md` | Questions interviewers really asked them, by round | You, after each interview |
 | `profile/sources.json` | Company career boards to pull from | You, when they add or drop companies |
 | `profile/links.json` | Links to their published tracker and prep pages | You, when you publish one |
 | `profile/onboarding-state.json` | Which setup steps are done | `scripts/onboardingState.ts` only |
@@ -130,6 +150,7 @@ Each rule exists because breaking it produced a wrong answer. Do not soften them
 | "show my tracker", "how's my search going" | Refresh, publish, and give them the link | [tracking.md](references/tracking.md) |
 | "help me prep", "I have an interview with…", "how did it go" debriefs | Prep notes published as a doc or artifact, then a debrief | [interview-prep.md](references/interview-prep.md) |
 | "what's still open", "pipeline", "who ghosted me" | Snapshot, liveness check, readout | [tracking.md](references/tracking.md) |
+| "who got the job?", "why do I keep getting rejected" | Look up who was hired and what they had in common | [learning.md](references/learning.md#who-got-the-job) |
 | "that's wrong", "don't do that", "I hate this line" | Fix it, then record the rule | [learning.md](references/learning.md) |
 | "add Acme to my companies" | Find their careers board and add it to `sources.json` | [discovery.md](references/discovery.md) |
 | "update", "update the job search skill", "is there a new version" | Download and swap in the newest version, data untouched | [setup.md](references/setup.md#updating-the-skill) |
@@ -154,6 +175,7 @@ scripts/query.ts jobs --status scored --min-score 70 --limit 20
 scripts/ingest.ts                         # pull every company board in sources.json
 scripts/scanLinkedIn.ts --days 14         # signed-in scan (falls back to guest)
 scripts/scanLinkedIn.ts --guest --days 14 # what a signed-out search sees
+scripts/scanLinkedIn.ts --queries "a|b"    # one-off searches, profile unchanged
 scripts/scanBuiltIn.ts                    # Built In, remote plus their cities
 scripts/fetchPosting.ts "<url>" --save data/tmp/job.json  # read one posting (Greenhouse, Lever, Ashby, Workday, page data)
 scripts/checkBoard.ts detect "<url>"     # which job system a company uses, and what to save

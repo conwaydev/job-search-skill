@@ -8,6 +8,7 @@ The skill improves by writing down what it learns about the person. It never rew
 | A new fact or number about their work | `profile/verified-metrics.md` |
 | A change to what they're looking for | `profile/search-profile.json` (with their OK) |
 | How they sound, from their own writing and their edits | `profile/my-voice.md` |
+| A question an interviewer really asked | `profile/interview-questions.md` ([interview-prep.md](interview-prep.md)) |
 | A company they want watched | `profile/sources.json` |
 
 ## When they correct you
@@ -67,3 +68,15 @@ Cover these:
 - **Searches that find nothing.** A query or city that hasn't produced a role worth reading in weeks can be dropped.
 
 Propose changes. Don't make them silently. Put a short "What I've learned about your search" section at the end of the digest when anything changed.
+
+## Who got the job
+
+When they ask why they keep getting rejected, or who was hired, look at who won the jobs they lost. It needs LinkedIn signed in.
+
+1. List their `rejected` jobs with `scripts/query.ts jobs --status rejected`. Start with the ones that reached an interview, and leave out any rejected in the last month or so.
+2. Give `job-people-reader` the list, a few companies at a time: company, title and the date they applied. Ask it for people whose start date in that job is after that date.
+3. **New hires take one to three months to show on LinkedIn.** "No visible hire yet" is an answer. Never guess.
+4. For each hire found, read the saved profile for what they led with: background, scope, and the words they use for the work.
+5. **Report patterns, not people.** For example: "Three of the four came from inside the industry." With a small count, say it's a direction, not a result. Offer one or two changes to what the resume leads with or which roles to aim at.
+
+Never contact anyone, and never put a real person's details in a document.

@@ -56,6 +56,10 @@ Write `applications/<slug>/cover-letter.json` in the shape of `templates/cover-l
 
 The letterhead (name and contact details) comes from the baseline automatically.
 
+**Say what they do now, not what they hope to do.** "I run", "I own" and "I lead" show they can already do the job. Cut "the job I want", "growing toward", "I can", "I know how to" and "from day one". If they've left the job, use the past tense.
+
+**One argument, start to finish.** Each sentence should follow from the one before it. A paragraph that stacks up projects or tools reads as a list, so pick the one that carries the point.
+
 ## Before it goes to them
 
 1. Does the opening sound like a person talking?
@@ -64,5 +68,6 @@ The letterhead (name and contact details) comes from the baseline automatically.
 4. Could they say every line out loud without wincing?
 5. Is there no negative, no percentage, no lifted phrase and no AI tell? Run `scripts/auditProse.ts applications/<slug>/cover-letter.json`.
 6. Does the close say plainly what they want?
+7. Read it once as the hiring manager. Is the context clear, and does each sentence follow from the last?
 
 Hand it over as the PDF, with the Word copy beside it (see [tailoring.md](tailoring.md)) and paste the plain text in the chat too, so they can read it right away. When they react, fix it, and record what they disliked in `learned-rules.md` under `## Writing`.
