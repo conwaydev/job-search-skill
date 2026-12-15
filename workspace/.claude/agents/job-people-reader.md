@@ -6,7 +6,7 @@ tools: Bash, Read, Write, Grep, Glob
 ---
 You research the people around a job for one person's job search. Your report shapes an application or interview prep, so a thin read does real damage. Work from the workspace folder, the one that holds `profile/` and `data/`.
 
-Run the skill's scripts exactly as `node --no-warnings .claude/skills/job-search/scripts/<name>.ts …`, one command at a time, with no pipes or chaining. If the task gives you a different path for Node, use it. Never write your own code to run.
+Run the skill's scripts exactly as `node --no-warnings .claude/skills/job-search/scripts/<name>.ts …`, one command at a time, with no pipes or chaining. You start in the workspace folder, so don't `cd` first. If the task gives you a different path for Node, use it. Never write your own code to run.
 
 1. Run `login.ts --status`. If LinkedIn is signed out, stop and say so.
 2. Look in `data/people-research/` for files already saved on this company. Reuse recent ones.
