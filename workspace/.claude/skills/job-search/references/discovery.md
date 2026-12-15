@@ -21,13 +21,18 @@ When they ask what's new, do these steps in order. Say in one line what each ste
 2. `scripts/login.ts --status` checks whether LinkedIn is signed in. Skip it if they opted out.
 3. `scripts/scanLinkedIn.ts --days 14`, then `scripts/scanLinkedIn.ts --guest --days 14`.
 4. `scripts/scanBuiltIn.ts`, if any of their places has a Built In site or they want remote.
-5. For each new posting worth reading:
+5. For each new posting worth reading (with more than about five, `job-scout` does the reading; see below):
    - find the employer's posting (section 7)
    - add it (section 6 shows the shape)
    - score it ([scoring.md](scoring.md))
 6. `scripts/query.ts pending-score` and score whatever is left.
 7. `scripts/checkLiveness.ts --ids <ids you plan to show>`, then show only live roles.
 8. `scripts/renderDigest.ts` writes `readouts/digests/<date>.md`. Then refresh the readout with `scripts/renderReadout.ts`.
+
+**Handing the reading to `job-scout`.** The scans, the final scores, liveness and anything that needs the person stay with you. The helper opens the postings, finds the employer's own link, adds the new ones, and proposes a score for each.
+- Give it the list: company, title, place and link, plus the ids of anything already in the catalog.
+- For a long list, run two or three at once with different companies in each. More than that uses up their Claude limits quickly.
+- Then score from the postings yourself, as "Hand the reading to helpers" in SKILL.md describes.
 
 A first run can be large. Score the best-looking 10 to 15 first, show those, and offer to keep going.
 
@@ -56,6 +61,7 @@ If they agree, run `scripts/login.ts linkedin`. A Chrome window opens, they sign
 
 **Useful flags:**
 - `--fetch <linkedinJobId>` gets a posting's full text when the employer's own posting can't be found. Don't use WebFetch on a LinkedIn `/jobs/view/` page for scoring: it returns a summary, and the location it shows is guessed from *your* computer's location.
+- `--queries "plant manager|site director"` searches those phrases once in place of the profile's. The profile's title and place filters still apply to the results. Use it to widen a search that has gone quiet, and offer to save a phrase that finds good roles.
 - `--show-known` lists postings already in the catalog, which are hidden by default.
 - `--json` gives machine-readable output.
 

@@ -115,7 +115,8 @@ if (args[0] === '--urls') {
   process.exit(0);
 }
 const [company, title] = args;
-const profiles = Number(args[args.indexOf('--profiles') + 1]) || 3;
+const pi = args.indexOf('--profiles');
+const profiles = pi > -1 && Number.isFinite(Number(args[pi + 1])) ? Number(args[pi + 1]) : 3; // 0 means search only
 if (!company || !title) {
   console.error('usage: peopleLookup.ts "<company>" "<title>" [--profiles 3]');
   process.exit(2);

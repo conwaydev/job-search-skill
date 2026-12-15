@@ -7,7 +7,7 @@
  *   update.ts install          download the newest version and swap it in
  *
  * install runs the new copy's setup/update.mjs, which replaces the skill,
- * CLAUDE.md and .claude/settings.json and never touches profile/, data/,
+ * its helper agents, CLAUDE.md and .claude/settings.json and never touches profile/, data/,
  * applications/ or readouts/. The old skill is kept in .runtime/job-search.previous.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

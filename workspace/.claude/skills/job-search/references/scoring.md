@@ -12,7 +12,7 @@ Read this before scoring anything. Also read `profile/learned-rules.md`, because
 
 **Get the whole posting.**
 - Never score from a truncated slice of the description. The disqualifying part (required degree, salary range, on-site days, a specialty they lack) is usually near the bottom.
-- If the text is very long, still read all of it. If context is tight, hand the full text to a subagent and have it report back. Do not skim.
+- If the text is very long, still read all of it. With more than about five postings to read, `job-scout` does the first read and proposes scores (SKILL.md, "Hand the reading to helpers"). Its number is a first sort, so read the full posting yourself before you write any score above `pass`.
 
 **Read the details panel too.**
 - Many career sites (Workday, Oracle, Phenom, iCIMS) show salary, degree level, locations, schedule and posting date in a panel outside the description. `extractJobPosting.ts` returns only the description.

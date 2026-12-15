@@ -67,6 +67,8 @@ export function getDb(): DatabaseSync {
   if (db) return db;
   ensureDir(dataDir);
   db = new DatabaseSync(dbPath);
+  // Helper agents can add jobs at the same time. Wait for a lock, don't fail on it.
+  db.exec('PRAGMA busy_timeout = 10000');
   // Check for the table, not the file: an empty or half-made file has no schema.
   const isNew = !db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'jobs'").get();
   if (isNew) db.exec(readFileSync(schemaPath, 'utf8'));

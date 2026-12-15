@@ -9,6 +9,7 @@ Read this when they have an interview coming up, ask for prep, or say "help me g
 4. Where the prep goes (doc, artifact or file)
 5. After the interview
 6. Rules
+7. The question bank
 
 ## 1. What good prep looks like
 
@@ -38,10 +39,11 @@ Then:
    - talks, posts or articles they've published;
    - what they say about their team and how they like to work.
 
-   With LinkedIn signed in, `scripts/peopleLookup.ts --urls <file>` reads a profile in full, including posts and comments. Space runs out. Never contact anyone.
+   With LinkedIn signed in, `job-people-reader` reads their profiles in full, including posts and comments. Give it the names or links. Then read each interviewer's saved file yourself. Never contact anyone.
 4. **Pull their material** from `profile/my-voice.md` (Stories) and `profile/verified-metrics.md`.
    - Numbers marked `interview-only` are fine here, since this is spoken.
    - Numbers marked `do-not-use` are never fine.
+5. **Read `profile/interview-questions.md`**, if it exists. What they've really been asked predicts the next round better than the posting does (section 7).
 
 ## 3. The prep notes
 
@@ -67,6 +69,8 @@ For each story: the moment, what they did, what changed, and the one number that
 
 ## Questions you'll probably get
 The question, then a short answer outline in their voice, built from their stories. Outlines, not scripts.
+Start with questions they've been asked before that fit this round. Then add no more than eight guesses.
+Label each one: asked before (name the company), from the recruiter, or a guess.
 
 ## Questions to ask them
 Four or five, specific to this team and this interviewer. None that the posting or website already answers.
@@ -78,6 +82,12 @@ Four or five, specific to this team and this interviewer. None that the posting 
 ## Logistics
 Time, time zone, link or address, what to have open, and who to follow up with.
 ```
+
+**Picking the questions:**
+- **Start from the interviewer's own job.** What do they run, and what goes wrong there? They ask about that, whatever the role is called.
+- **Don't trust the round's label.** A "behavioral" round can turn technical, and the reverse. Prepare stories and one problem from the interviewer's world for every round.
+- **Never call a guess certain.** A long list of guesses is hard to absorb and mostly misses.
+- **For problem or case questions, practice the order of thinking, not one predicted exercise:** say the problem back, find where it is, stop the damage, keep it from spreading, then say how they'd know it worked.
 
 Keep "a read" and "a fact" clearly apart. Anything you inferred is labeled as your read.
 
@@ -101,12 +111,13 @@ Published pages are private to them unless they choose to share. Tell them that,
 Ask how it went, then write a dated debrief into `applications/<slug>/notes.md`:
 - who they met;
 - what was asked, as close to word for word as they remember;
-- what landed and what felt off;
+- what landed and what felt off, including habits to work on (long answers, "we" where they mean "I", missing a hint);
 - the next step and its date.
 
 Then:
 - update the status if it changed (`scripts/updateStatus.ts`), and refresh the tracker ([tracking.md](tracking.md));
 - add any new confirmed fact or story to `verified-metrics.md` or `my-voice.md`;
+- add what was asked to `profile/interview-questions.md` the same day (section 7);
 - for the next round, start the new prep from what this debrief taught you about how they interview;
 - if they want a thank-you note, draft it under [writing.md](writing.md). Short, specific to the conversation, and in their voice. They send it, never you.
 
@@ -117,3 +128,29 @@ Then:
 - **Nothing negative** about the company or the interviewer goes in a thank-you note or anything else the company reads. In private prep you can be candid about risks, labeled as a read.
 - **Numbers in answers come from `verified-metrics.md`.** `interview-only` numbers are fine to say out loud. `do-not-use` numbers are never fine.
 - **Every fact about a person names its source.** When the source is thin, such as only a preview of their profile, say so.
+
+## 7. The question bank
+
+`profile/interview-questions.md` is the list of questions interviewers really asked them. Create it after the first debrief:
+
+```markdown
+# Questions I've been asked
+
+## Comes up a lot
+- How hands-on are you? (Acme recruiter, Beta hiring manager)
+
+## Asked once
+- Walk me through a late shipment, start to finish. (Acme, operations director)
+
+## Prep against reality
+| Round | Prep expected | Actually asked |
+|---|---|---|
+| Acme, hiring manager, 2026-03-04 | Budget, team size | Late shipments, a conflict with sales |
+
+## Habits to work on
+- Answer in the first sentence, then stop after about a minute.
+```
+
+- Move a question up to "Comes up a lot" the second time it's asked.
+- The table shows which kinds of guesses miss. Make fewer of those.
+- Record the question and the interviewer's role. Leave out personal details.
