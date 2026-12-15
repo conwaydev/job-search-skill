@@ -12,7 +12,7 @@ This is that skill, cleaned up so anyone can use it. It finds jobs that are actu
 - **Scores every role against your background.** You get a score and a plain reason. When it can't tell whether you have something a job asks for, it asks you.
 - **Writes a cover letter and resume for each one.** Written from scratch for that job, in your voice, using only numbers you've confirmed. You get PDFs to send, plus Word copies if you want to change the font or fix a line yourself.
 - **Keeps track of everything.** Say "I applied to Acme" or "I heard back" and it updates your Application Tracker, a private page that shows where everything stands and what's gone quiet.
-- **Helps you prep for interviews.** It writes a prep page you can read on your phone, covering who you're meeting, which of your stories fit and what to ask back.
+- **Helps you prep for interviews.** It writes a prep page you can read on your phone, covering who you're meeting, which of your stories fit and what to ask back. Tell it what they asked afterward, and your next prep starts from real questions instead of guesses.
 - **Learns from you.** Tell it a score is off or a sentence doesn't sound like you, and it follows that from then on.
 
 ## What you need
